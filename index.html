@@ -27,18 +27,28 @@
         <div class="columns">
             <div class="column is-narrow">
                 <p class="title"><a name="experience"></a>Experience</p>
-                {% for experience in site.data.resume.experiences %} 
-                {% include experience_snippet.html experience=experience %} 
+                {% for experience in site.data.resume.experiences %}
+                {% include experience_snippet.html experience=experience %}
                 {% endfor %}
+            </div>
+        </div>
+
+        <div class="columns">
+            <div class="column is-narrow">
+                <p class="title"><a name="volunteer"></a>Volunteer &amp; Open Source</p>
+                {% assign community = site.data.resume.volunteer | concat: site.data.resume.contributions %}
+                {% for experience in community %}{% unless experience.noDisplay %}
+                {% include experience_snippet.html experience=experience %}
+                {% endunless %}{% endfor %}
             </div>
         </div>
 
         <div>
             <p class="title"><a name="projects"></a>Projects</p>
             <div class="projects-container">
-                {% for project in site.data.resume.projects %}
-                {% include project_snippet.html project=project %} 
-                {% endfor %}
+                {% for project in site.data.resume.projects %}{% unless project.noDisplay %}
+                {% include project_snippet.html project=project %}
+                {% endunless %}{% endfor %}
             </div>
         </div>
 

@@ -1,10 +1,14 @@
-{% assign jobID = include.experience.position | append: include.experience.company | replace:' ','' %}
+{% assign position = include.experience.position | default: include.experience.role %}
+{% assign company = include.experience.company | default: include.experience.organization | default: include.experience.name %}
+{% assign link = include.experience.url | default: include.experience.source %}
+{% assign jobID = position | append: company | replace:' ','' %}
 <div class="card">
     <header class="card-header">
-        <p class="card-header-title">{{ include.experience.position }}</p>
-        <p class="card-header-title">{{ include.experience.company }}</p>
-        <p class="card-header-title">{{ include.experience.startDate | date: "%b, %Y" }} - {% if include.experience.endDate %}{{ include.experience.endDate | date: "%b, %Y" }}{% else %}Present{% endif %}</p>
+        <p class="card-header-title">{{ position }}</p>
+        <p class="card-header-title">{% if link %}<a href="{{ link }}" target="_blank">{{ company }}</a>{% else %}{{ company }}{% endif %}</p>
+        <p class="card-header-title">{% if include.experience.startDate %}{{ include.experience.startDate | date: "%b, %Y" }} - {% if include.experience.endDate %}{{ include.experience.endDate | date: "%b, %Y" }}{% else %}Present{% endif %}{% endif %}</p>
     </header>
+    {% if include.experience.highlights.size > 0 %}
     <div id="{{ jobID }}" class="card-content">
         <ul class="job-highlights with-bullets">
             {% for highlight in include.experience.highlights %}
@@ -12,6 +16,8 @@
             {% endfor %}
         </ul>
     </div>
+    {% endif %}
+    {% if include.experience.technologies.size > 0 %}
     <footer class="card-footer">
         <div class="tags">
             {% for tech in include.experience.technologies %}
@@ -19,4 +25,5 @@
             {% endfor %}
         </div>
     </footer>
+    {% endif %}
 </div>
