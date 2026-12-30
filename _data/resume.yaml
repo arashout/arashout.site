@@ -159,11 +159,11 @@ volunteer:
     url: "https://portal.ftlovolleyball.app"
     summary: Volunteer engineer for the software behind FTLO's Boba League, clinics, and drop-ins in Vancouver
     highlights:
-      - Built the member self-serve portal for the Boba League in Vancouver, covering team and tournament registration, clinic applications, drop-in booking, events, and waivers
-      - Took drop-in payments through Stripe, holding each spot while its checkout is open
-      - Kept members, rosters, and mailing lists in sync across Airtable, Google Sheets, and Brevo with Cloudflare Workers
-      - Built staff tools for team review, drop-in attendance, member search and merging, and viewing the portal as a member
-      - Built a local Airtable twin that serves the production schema with fictional data, so end-to-end tests never touch member records
+      - Transformed how FTLO Volleyball runs by treating its admin like a startup product
+      - Cut the time admins spend verifying people by moving sign-ups, waivers and rosters into one self-serve portal
+      - "Launched online drop-ins: 32 nights, 95% of spots filled, 245 players in the first four months"
+      - Consolidated years of scattered spreadsheets, forms, payment emails and mailing lists into a single system of record
+      - Lead ongoing development and mentor other engineers
     technologies:
       - TypeScript
       - React
