@@ -7,7 +7,7 @@
         <p class="when">{% if job.startDate %}{{ job.startDate | date: "%b %Y" }} to {% if job.endDate %}{{ job.endDate | date: "%b %Y" }}{% else %}now{% endif %}{% else %}Open source{% endif %}</p>
     </div>
     <div class="body">
-    <p class="role">{{ job.position | default: job.role }}{% if job.organization %} (volunteer){% endif %}{% if note == "Bit Complete" %}, contracted by Bit Complete{% elsif note and note != "" %} · {{ note | capitalize | replace: "keeptruckin", "KeepTruckin" }}{% endif %}</p>
+    <p class="role">{{ job.position | default: job.role }}{% if note == "Bit Complete" %}, contracted by Bit Complete{% elsif note and note != "" %} · {{ note | capitalize | replace: "keeptruckin", "KeepTruckin" }}{% endif %}</p>
     {% if job.highlights.size > 0 %}
     <ul>
         {% for highlight in job.highlights %}
