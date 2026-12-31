@@ -1,72 +1,40 @@
---- 
-# Jekyll Front Matter 
 ---
-
-<!DOCTYPE html>
-<html>
-
-<head>
-    <title>Arash Outadi</title>
-    <meta name="keywords" content="Arash Outadi Software Engineer"/>
-    <meta name="description" content="Arash Outadi - Software Engineer"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    
-    <!-- Facebook OpenGraph -->
-    <meta property="og:url" content="https://arashout.site"/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:title" content="Arash Outadi" />
-    <meta property="og:description" content="Software Engineer"/>
-
-    {% include styles_snippet.html %}
-    {% if jekyll.environment == 'production' and site.google_analytics %} {% include google_analytics_snippet.html %} {% endif %}
-</head>
-
-<body>
-    <div class="container">
-        {% include header.html %}
-        <div class="columns">
-            <div class="column is-narrow">
-                <p class="title"><a name="experience"></a>Experience</p>
-                {% for experience in site.data.resume.experiences %}
-                {% include experience_snippet.html experience=experience %}
-                {% endfor %}
-            </div>
+layout: default
+---
+{% assign resume = site.data.resume %}
+<section id="work">
+    <h2>Work</h2>
+    {% for experience in resume.experiences %}{% unless experience.noDisplay %}
+    {% include experience_snippet.html experience=experience %}
+    {% endunless %}{% endfor %}
+    {% for school in resume.education %}
+    <article class="entry">
+        <div class="head">
+            <h3>{{ school.institution }}</h3>
+            <p class="when">{{ school.startDate | date: "%Y" }} to {{ school.endDate | date: "%Y" }}</p>
         </div>
-
-        <div class="columns">
-            <div class="column is-narrow">
-                <p class="title"><a name="volunteer"></a>Volunteer &amp; Open Source</p>
-                {% assign community = site.data.resume.volunteer | concat: site.data.resume.contributions %}
-                {% for experience in community %}{% unless experience.noDisplay %}
-                {% include experience_snippet.html experience=experience %}
-                {% endunless %}{% endfor %}
-            </div>
-        </div>
-
-        <div>
-            <p class="title"><a name="projects"></a>Projects</p>
-            <div class="projects-container">
-                {% for project in site.data.resume.projects %}{% unless project.noDisplay %}
-                {% include project_snippet.html project=project %}
-                {% endunless %}{% endfor %}
-            </div>
-        </div>
-
-        {% if site.posts.size > 0 %}
-        <div class="blog">
-            <div class="columns">
-                <div class="column is-narrow">
-                    <p class="title"><a name="blog"></a>Blog posts</p>
-                    {% for post in site.posts %}
-                    {% include blog_item_snippet.html post=post %}
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-        {% endif %}
-
-    </div>
-</body>
-
-<script src="js/custom.js"></script>
-</html>
+        <p class="role">{{ school.studyType }}, {{ school.area }}</p>
+    </article>
+    {% endfor %}
+</section>
+<section id="volunteer">
+    <h2>Volunteering and open source</h2>
+    {% assign community = resume.volunteer | concat: resume.contributions %}
+    {% for experience in community %}{% unless experience.noDisplay %}
+    {% include experience_snippet.html experience=experience %}
+    {% endunless %}{% endfor %}
+</section>
+<section id="projects">
+    <h2>Projects</h2>
+    {% for project in resume.projects %}{% unless project.noDisplay %}
+    {% include project_snippet.html project=project %}
+    {% endunless %}{% endfor %}
+</section>
+<section id="writing">
+    <h2>Writing</h2>
+    <ul class="posts">
+        {% for post in site.posts %}
+        <li><a href="{{ post.url }}">{{ post.title }}</a> <span class="when">{% if post.tags contains 'incomplete' %}Unfinished, {% endif %}{{ post.date | date: "%Y" }}</span></li>
+        {% endfor %}
+    </ul>
+</section>

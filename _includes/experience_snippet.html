@@ -1,29 +1,20 @@
-{% assign position = include.experience.position | default: include.experience.role %}
-{% assign company = include.experience.company | default: include.experience.organization | default: include.experience.name %}
-{% assign link = include.experience.url | default: include.experience.source %}
-{% assign jobID = position | append: company | replace:' ','' %}
-<div class="card">
-    <header class="card-header">
-        <p class="card-header-title">{{ position }}</p>
-        <p class="card-header-title">{% if link %}<a href="{{ link }}" target="_blank">{{ company }}</a>{% else %}{{ company }}{% endif %}</p>
-        <p class="card-header-title">{% if include.experience.startDate %}{{ include.experience.startDate | date: "%b, %Y" }} - {% if include.experience.endDate %}{{ include.experience.endDate | date: "%b, %Y" }}{% else %}Present{% endif %}{% endif %}</p>
-    </header>
-    {% if include.experience.highlights.size > 0 %}
-    <div id="{{ jobID }}" class="card-content">
-        <ul class="job-highlights with-bullets">
-            {% for highlight in include.experience.highlights %}
-            <li>{{ highlight }}</li>
-            {% endfor %}
-        </ul>
+{% assign job = include.experience %}
+{% assign company = job.company | default: job.organization | default: job.name | split: " (" %}
+{% assign note = company[1] | remove: ")" %}
+<article class="entry">
+    <div class="head">
+        <h3>{{ company[0] }}</h3>
+        <p class="when">{% if job.startDate %}{{ job.startDate | date: "%b %Y" }} to {% if job.endDate %}{{ job.endDate | date: "%b %Y" }}{% else %}now{% endif %}{% else %}Open source{% endif %}</p>
     </div>
+    <p class="role">{{ job.position | default: job.role }}{% if job.organization %} (volunteer){% endif %}{% if note == "Bit Complete" %}, contracted by Bit Complete{% elsif note and note != "" %} · {{ note | capitalize | replace: "keeptruckin", "KeepTruckin" }}{% endif %}</p>
+    {% if job.highlights.size > 0 %}
+    <ul>
+        {% for highlight in job.highlights %}
+        <li>{{ highlight }}</li>
+        {% endfor %}
+    </ul>
     {% endif %}
-    {% if include.experience.technologies.size > 0 %}
-    <footer class="card-footer">
-        <div class="tags">
-            {% for tech in include.experience.technologies %}
-            <span class="tag">{{ tech }}</span>
-            {% endfor %}
-        </div>
-    </footer>
-    {% endif %}
-</div>
+    {% if job.technologies.size > 0 %}<p class="when">{{ job.technologies | join: ", " }}</p>{% endif %}
+    {% if job.url %}<p><a href="{{ job.url }}">{{ job.url | remove: "https://" }}</a></p>{% endif %}
+    {% if job.source %}<p><a href="{{ job.source }}">My pull requests</a></p>{% endif %}
+</article>

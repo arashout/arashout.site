@@ -1,0 +1,5 @@
+<ul class="links">
+    {% for profile in site.data.resume.profiles %}
+    <li><a href="{{ profile.url }}">{% if profile.website == 'Gmail' %}Email{% else %}{{ profile.website }}{% endif %}</a></li>
+    {% endfor %}
+</ul>

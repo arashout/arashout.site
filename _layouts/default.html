@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign description = "Ash (Arash) Outadi, Senior Software Engineer in Vancouver BC. Work, volunteering, projects and writing." %}
+    {% if page.layout == 'post' %}{% assign title = page.title | strip | append: " - Ash Outadi" %}{% assign description = page.excerpt | default: page.title | strip_html | normalize_whitespace | truncate: 155 %}{% else %}{% assign title = "Ash (Arash) Outadi, Senior Software Engineer" %}{% endif %}
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    <meta property="og:url" content="https://arashout.site{{ page.url | remove: 'index.html' }}">
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <link rel="shortcut icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/img/favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="/svg/favicon.svg?v=2">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:wght@600&display=swap">
+    <link rel="stylesheet" href="/css/custom.css?v=2">
+    {% if jekyll.environment == 'production' and site.google_analytics %}{% include google_analytics_snippet.html %}{% endif %}
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    {% include header.html %}
+    <main id="main">
+        {{ content }}
+    </main>
+    <footer id="contact">
+        <h2>Contact</h2>
+        <p>Ash Outadi, Vancouver BC</p>
+        {% include links.html %}
+    </footer>
+    <script src="/js/custom.js?v=2"></script>
+</body>
+
+</html>

@@ -1,27 +1,16 @@
-<div class="project-wrapper">
-    <p class="is-size-5">{{ include.project.name }} </p>
-    <p>{{ include.project.summary }}</p>
-
-    <div class="tags">
-        {% if include.project.demo != null %}
-        <span class="tag is-success">
-            <a href="{{ include.project.demo }}" target="_blank">Demo</a>
-        </span>
-        {% endif %}
-
-        {% if include.project.writeup != null %}
-        <span class="tag is-info">
-            <a href="{{ include.project.writeup }}" target="_blank">Write-up</a>
-        </span>
-        {% endif %}
-
-        {% if include.project.source != null %}
-        <span class="tag is-dark">
-            <a href="{{ include.project.source }}" target="_blank">Source</a>
-        </span>
-        {% endif %}
-        {% for tech in include.project.technologies %}
-        <span class="tag">{{ tech }}</span>
-        {% endfor %}
+{% assign project = include.project %}
+<article class="entry">
+    <div class="head">
+        <h3>{{ project.name }}</h3>
+        {% if project.status %}<p class="when">{{ project.status }}</p>{% endif %}
     </div>
-</div>
+    <p>{{ project.summary }}</p>
+    <p class="when">{{ project.technologies | join: ", " }}</p>
+    {% if project.demo or project.writeup or project.source %}
+    <ul class="links">
+        {% if project.demo %}<li><a href="{{ project.demo }}">{{ project.demo | remove: "https://" }}</a></li>{% endif %}
+        {% if project.writeup %}<li><a href="{{ project.writeup | remove: 'https://arashout.site' }}">Write-up</a></li>{% endif %}
+        {% if project.source %}<li><a href="{{ project.source }}">Source</a></li>{% endif %}
+    </ul>
+    {% endif %}
+</article>

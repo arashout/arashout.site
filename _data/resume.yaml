@@ -127,13 +127,15 @@ experiences:
       - OpenTracing
   - company: Ravelin
     position: Software Engineer
-    noDisplay: true
     startDate: 2017-09-12T00:00:00.000Z
     endDate: 2018-08-17T00:00:00.000Z
     summary: Full-stack engineer building fraud-detection dashboards backed by Go microservices
     highlights:
-      - Cut CircleCI build times 50% and introduced Cypress end-to-end tests for critical workflows
-      - Built interactive D3 fraud graphs and a React Chrome extension used daily by sales
+      - Built features across the customer-facing fraud-detection dashboard, from the Angular and TypeScript frontend to the Go API endpoints behind it
+      - Built interactive D3 fraud graphs with closest-neighbour highlighting and filtering
+      - Built a React Chrome extension that the sales team used daily for prospecting
+      - Introduced Cypress end-to-end tests for critical workflows, and wrote unit and integration tests for the frontend and backend
+      - Cut CircleCI build times 50%
     technologies:
       - Angular
       - TypeScript
@@ -222,10 +224,11 @@ projects:
       - XPath
       - NLP
   - name: Improved UBC Transcript
+    status: Decommissioned
     source: "https://github.com/arashout/ubc-courses"
     writeup: "https://arashout.site/posts/improved-ubc-transcript"
     summary: >-
-      Bookmarklet that enhances and beautifies the unofficial UBC transcript.
+      Bookmarklet that enhanced and beautified the unofficial UBC transcript.
     technologies:
       - Python
       - Flask

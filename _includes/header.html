@@ -1,32 +1,21 @@
-<nav class="level">
-    <!-- Left side -->
-    <div class="level-left">
-        <div class="level-item">
-            <a href="/"><img class="logo" src="/svg/logo.svg" alt="Arash Outadi, home" width="88" height="88"></a>
+<div class="side">
+    <header class="top">
+        <a href="/" aria-label="Ash Outadi, home">
+            <svg viewBox="6 5 108 108" width="40" height="40" aria-hidden="true"><path fill="#fff" d="M13.72 102.33L37.72 12.33A6.5 6.5 0 0 1 50.28 15.67L26.28 105.67A6.5 6.5 0 0 1 13.72 102.33Z"/><path fill="#fff" d="M37.68 15.51L50.32 12.49L59.49 50.75L47.24 55.40Z"/><path class="loop" d="M52.17 75.99L54.33 84.99A30.0 30.0 0 1 0 72.86 49.95L42.17 61.60L38.05 77.07L77.47 62.11A17.0 17.0 0 1 1 66.97 81.96L64.42 71.34ZM17.99 70.77L10.76 73.52A6.5 6.5 0 0 0 15.37 85.67L13.87 86.24Z"/></svg>
+        </a>
+        <div>
+            {% if page.layout == 'post' %}<p class="name">Ash Outadi</p>{% else %}<h1 class="name">Ash Outadi</h1>{% endif %}
+            <p>{{ site.data.resume.basics.htmlTitle }}, Vancouver BC</p>
         </div>
-        <div class="level-item">
-            <section class="hero">
-                <div class="hero-body">
-                    <h1 class="is-size-4 is-marginless">{{site.data.resume.basics.name}}</h1>
-                    <h2 class="is-size-6 is-marginless">{{site.data.resume.basics.htmlTitle}}</h2>
-                    <ul class="socials-list">
-                        {% for profile in site.data.resume.profiles %}
-                        <li>
-                            {{ profile.html }}
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </section>
-        </div>
-    </div>
-
-    <!-- Right side -->
-    <div class="level-right">
-        <p class="level-item"><a href="/">Home</a></p>
-        <p class="level-item"><a href="/#experience">Experience</a></p>
-        <p class="level-item"><a href="/#volunteer">Volunteer</a></p>
-        <p class="level-item"><a href="/#projects">Projects</a></p>
-        <p class="level-item"><a href="/#blog">Blog</a></p>
-    </div>
-</nav>
+    </header>
+    <nav aria-label="Sections">
+        <ul>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/#volunteer">Volunteer</a></li>
+            <li><a href="/#projects">Projects</a></li>
+            <li><a href="/#writing"{% if page.layout == 'post' %} aria-current="true"{% endif %}>Writing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    {% include links.html %}
+</div>

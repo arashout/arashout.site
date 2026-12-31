@@ -6,7 +6,7 @@ published: true
 tags: ['personal', 'habits', 'goals']
 ---
 
-I had a plan (read: an event in my calender) to review my post about [goals and systems]({{ '_posts/2021-08-23-goals-systems-for-post-covid.md' | relative_url }}) which I came up with after reading [Atmoic Habits](https://www.goodreads.com/book/show/40121378-atomic-habits). So I guess it's *REFLECTION TIME*.    
+I had a plan (read: an event in my calender) to review my post about [goals and systems](/posts/goals-systems) which I came up with after reading [Atmoic Habits](https://www.goodreads.com/book/show/40121378-atomic-habits). So I guess it's *REFLECTION TIME*.    
    
 I think the best way to go about this is to leave some of the text from the original post in a block quote and then comment on top of that.    
 
