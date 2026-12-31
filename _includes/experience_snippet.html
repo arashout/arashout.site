@@ -6,6 +6,7 @@
         <h3>{{ company[0] }}</h3>
         <p class="when">{% if job.startDate %}{{ job.startDate | date: "%b %Y" }} to {% if job.endDate %}{{ job.endDate | date: "%b %Y" }}{% else %}now{% endif %}{% else %}Open source{% endif %}</p>
     </div>
+    <div class="body">
     <p class="role">{{ job.position | default: job.role }}{% if job.organization %} (volunteer){% endif %}{% if note == "Bit Complete" %}, contracted by Bit Complete{% elsif note and note != "" %} · {{ note | capitalize | replace: "keeptruckin", "KeepTruckin" }}{% endif %}</p>
     {% if job.highlights.size > 0 %}
     <ul>
@@ -17,4 +18,5 @@
     {% if job.technologies.size > 0 %}<p class="when">{{ job.technologies | join: ", " }}</p>{% endif %}
     {% if job.url %}<p><a href="{{ job.url }}">{{ job.url | remove: "https://" }}</a></p>{% endif %}
     {% if job.source %}<p><a href="{{ job.source }}">My pull requests</a></p>{% endif %}
+    </div>
 </article>

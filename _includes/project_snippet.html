@@ -4,6 +4,7 @@
         <h3>{{ project.name }}</h3>
         {% if project.status %}<p class="when">{{ project.status }}</p>{% endif %}
     </div>
+    <div class="body">
     <p>{{ project.summary }}</p>
     <p class="when">{{ project.technologies | join: ", " }}</p>
     {% if project.demo or project.writeup or project.source %}
@@ -13,4 +14,5 @@
         {% if project.source %}<li><a href="{{ project.source }}">Source</a></li>{% endif %}
     </ul>
     {% endif %}
+    </div>
 </article>

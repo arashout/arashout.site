@@ -24,6 +24,8 @@ h1, h2, h3, h4, p, ul, ol, pre, blockquote, figure { margin: 0; padding: 0; }
 
 h1, h2, h3, h4, .name { font-family: "Zilla Slab", Georgia, serif; font-weight: 600; line-height: 1.15; }
 
+p, li { text-wrap: pretty; }
+
 h2 { font-size: 1.75rem; }
 
 h3 { font-size: 1.3125rem; }
@@ -70,7 +72,9 @@ main { display: grid; gap: 2.5rem; padding: 1.5rem 1rem 2.5rem; }
 
 section, footer { display: grid; gap: 1.5rem; scroll-margin-top: 3.75rem; }
 
-.entry { display: grid; gap: .5rem; max-width: var(--measure); padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.entry, .body { display: grid; gap: .5rem; }
+
+.entry { max-width: var(--measure); padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
 
@@ -78,11 +82,11 @@ section, footer { display: grid; gap: 1.5rem; scroll-margin-top: 3.75rem; }
 
 .role { font-weight: 700; }
 
-.entry > ul:not(.links) { display: grid; gap: .375rem; list-style: none; }
+.body > ul:not(.links) { display: grid; gap: .375rem; list-style: none; }
 
-.entry > ul:not(.links) li { position: relative; padding-left: 1.125rem; }
+.body > ul:not(.links) li { position: relative; padding-left: 1.125rem; }
 
-.entry > ul:not(.links) li::before { content: ""; position: absolute; left: 0; top: .6em; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--saffron); }
+.body > ul:not(.links) li::before { content: ""; position: absolute; left: 0; top: .6em; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--saffron); }
 
 .posts { max-width: var(--measure); list-style: none; }
 
@@ -156,6 +160,20 @@ footer { padding: 2rem 1rem 2.5rem; background: var(--ink); color: #fff; }
     section, footer { scroll-margin-top: 2rem; }
 
     footer { grid-column: 2; padding: 2.5rem 4rem 3rem; background: none; color: inherit; border-top: 1px solid var(--rule); }
+}
+
+@media (min-width: 1200px) {
+    html { font-size: clamp(1rem, calc(.5rem + .67vw), 1.5rem); }
+
+    body { grid-template-columns: minmax(19rem, 22vw) minmax(0, 1fr); }
+
+    .entry { grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; }
+
+    .entry, .posts { max-width: 62rem; }
+
+    .head { display: grid; align-content: start; gap: .25rem; }
+
+    .post { justify-self: center; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

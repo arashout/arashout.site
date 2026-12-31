@@ -13,7 +13,9 @@ layout: default
             <h3>{{ school.institution }}</h3>
             <p class="when">{{ school.startDate | date: "%Y" }} to {{ school.endDate | date: "%Y" }}</p>
         </div>
-        <p class="role">{{ school.studyType }}, {{ school.area }}</p>
+        <div class="body">
+            <p class="role">{{ school.studyType }}, {{ school.area }}</p>
+        </div>
     </article>
     {% endfor %}
 </section>
