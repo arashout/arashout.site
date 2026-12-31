@@ -8,14 +8,13 @@
             <p>{{ site.data.resume.basics.htmlTitle }}, Vancouver BC</p>
         </div>
     </header>
+    {% include links.html %}
     <nav aria-label="Sections">
         <ul>
             <li><a href="/#work">Work</a></li>
             <li><a href="/#volunteer">Volunteer</a></li>
             <li><a href="/#projects">Projects</a></li>
             <li><a href="/#writing"{% if page.layout == 'post' %} aria-current="true"{% endif %}>Writing</a></li>
-            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
-    {% include links.html %}
 </div>

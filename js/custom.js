@@ -1,5 +1,5 @@
-const sections = document.querySelectorAll('section[id], main ~ footer[id]');
-if (document.querySelector('section[id]')) {
+const sections = document.querySelectorAll('section[id]');
+if (sections.length) {
     const links = [...document.querySelectorAll('nav a')];
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;

@@ -64,13 +64,13 @@ nav a[aria-current] { border-bottom-color: var(--saffron); font-weight: 700; }
 
 .links a { display: flex; align-items: center; min-height: 44px; }
 
-.side > .links { display: none; }
+.side > .links { padding: 0 1rem .5rem; background: var(--ink); color: #fff; }
 
 /* Home page */
 
 main { display: grid; gap: 2.5rem; padding: 1.5rem 1rem 2.5rem; }
 
-section, footer { display: grid; gap: 1.5rem; scroll-margin-top: 3.75rem; }
+section { display: grid; gap: 1.5rem; scroll-margin-top: 3.75rem; }
 
 .entry, .body { display: grid; gap: .5rem; }
 
@@ -95,8 +95,6 @@ section, footer { display: grid; gap: 1.5rem; scroll-margin-top: 3.75rem; }
 .posts a { display: flex; align-items: center; min-height: 44px; padding: .5rem 0; }
 
 .posts .when { flex: none; }
-
-footer { padding: 2rem 1rem 2.5rem; background: var(--ink); color: #fff; }
 
 /* Blog posts */
 
@@ -129,9 +127,9 @@ footer { padding: 2rem 1rem 2.5rem; background: var(--ink); color: #fff; }
 .post pre code { padding: 0; background: none; font-size: .875rem; }
 
 @media (min-width: 900px) {
-    body { display: grid; grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: 1fr auto; }
+    body { display: grid; grid-template-columns: 19rem minmax(0, 1fr); }
 
-    .side { position: sticky; top: 0; display: flex; flex-direction: column; grid-row: 1 / span 2; gap: 2.5rem; height: 100vh; overflow-y: auto; padding: 2.5rem 2rem; background: var(--ink); color: #fff; }
+    .side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2.5rem; height: 100vh; overflow-y: auto; padding: 2.5rem 2rem; background: var(--ink); color: #fff; }
 
     .top { display: grid; gap: 1.25rem; padding: 0; background: none; }
 
@@ -153,13 +151,11 @@ footer { padding: 2rem 1rem 2.5rem; background: var(--ink); color: #fff; }
 
     nav a[aria-current]::before { border-color: var(--saffron); background: var(--saffron); }
 
-    .side > .links { display: flex; gap: 0 1.25rem; margin-top: auto; }
+    .side > .links { order: 1; gap: 0 1.25rem; margin-top: auto; padding: 0; }
 
     main { grid-column: 2; align-content: start; gap: 4rem; padding: 3rem 4rem; }
 
-    section, footer { scroll-margin-top: 2rem; }
-
-    footer { grid-column: 2; padding: 2.5rem 4rem 3rem; background: none; color: inherit; border-top: 1px solid var(--rule); }
+    section { scroll-margin-top: 2rem; }
 }
 
 @media (min-width: 1200px) {
